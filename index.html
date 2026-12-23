@@ -16,9 +16,8 @@ nav button{background:none;margin:0;border-radius:0;padding:10px 2px 12px;font-s
 .small{color:#a7e8e2;font-size:14px}.row{display:flex;gap:8px}.row>*{flex:1}.tabs{display:flex;gap:6px;overflow:auto}.tabs button{white-space:nowrap;width:auto;padding:10px 12px;font-size:14px}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;padding:20px}.modal.on{display:flex;align-items:center}.modal .card{max-width:560px;margin:auto;width:100%}
 </style></head><body>
-<div class="banner">⭐ Amostra para aprovação — dados não salvam nesta versão</div>
-<header><img class="avatar" src="assets/avatar-thaires.jpg" alt="Avatar da Thaires Lucas"><h1>Thaires Lucas</h1><p class="sub">💙 Agente de Saúde • Posto de Saúde<br>Cuidando da comunidade com carinho</p>
-<button id="installBtn">⬇️ Instalar amostra</button><p class="small" id="installHint">Se abrir dentro do WhatsApp, abra o link no Chrome para instalar.</p></header>
+<header><img class="avatar" id="avatarImg" src="assets/avatar-thaires.jpg" alt="Avatar da Thaires Lucas" onclick="document.getElementById('fotoInput').click()" title="Toque para trocar a foto"><input type="file" id="fotoInput" accept="image/*" style="display:none" onchange="trocarFoto(event)"><p class="small">📷 Toque na foto para trocar pela galeria</p><h1>Thaires Lucas</h1><p class="sub">💙 Agente de Saúde • Posto de Saúde<br>Cuidando da comunidade com carinho</p>
+<button id="installBtn">⬇️ Instalar aplicativo</button><p class="small" id="installHint">Se abrir dentro do WhatsApp, abra o link no Chrome para instalar.</p></header>
 <main>
 <section class="view on" id="v-inicio"><div class="grid">
 <button class="tile" data-go="visitas"><span>🏠</span>Visitas domiciliares</button>
@@ -29,12 +28,12 @@ nav button{background:none;margin:0;border-radius:0;padding:10px 2px 12px;font-s
 <button class="tile" data-go="orientacoes"><span>💡</span>Orientações de saúde</button>
 </div><div class="card"><h2>💬 Falar com a Thaires</h2><p class="small">Atendimento pelo posto de saúde. O WhatsApp é configurado na Administração.</p><button onclick="contato()">💬 Chamar no WhatsApp</button></div></section>
 
-<section class="view" id="v-visitas"><h2>🏠 Visitas domiciliares</h2><div class="card"><label>Nome da família/paciente</label><input id="visNome" placeholder="Ex.: Família Silva"><label>Endereço</label><input id="visEnd" placeholder="Rua, número, bairro"><label>Motivo da visita</label><select id="visMotivo"><option>Visita de rotina</option><option>Gestante</option><option>Criança</option><option>Idoso</option><option>Pressão alta</option><option>Diabetes</option><option>Outro</option></select><label>Observações</label><textarea id="visObs" rows="3"></textarea><button onclick="previa('visita')">📋 Ver prévia da visita</button><p class="small">Na amostra, nada é salvo nem enviado.</p></div></section>
+<section class="view" id="v-visitas"><h2>🏠 Visitas domiciliares</h2><div class="card"><label>Nome da família/paciente</label><input id="visNome" placeholder="Ex.: Família Silva"><label>Endereço</label><input id="visEnd" placeholder="Rua, número, bairro"><label>Motivo da visita</label><select id="visMotivo"><option>Visita de rotina</option><option>Gestante</option><option>Criança</option><option>Idoso</option><option>Pressão alta</option><option>Diabetes</option><option>Outro</option></select><label>Observações</label><textarea id="visObs" rows="3"></textarea><button onclick="previa('visita')">💾 Salvar visita</button><p class="small">Fica salvo neste celular.</p></div></section>
 
-<section class="view" id="v-familias"><h2>👨‍👩‍👧 Famílias e pacientes</h2><div class="card"><input id="busca" placeholder="🔎 Buscar família ou paciente" oninput="buscar()"><div id="listaFamilias"></div><p class="small">Exemplos de demonstração. Na versão completa, o cadastro fica salvo.</p></div>
-<div class="card"><h2>➕ Cadastrar família</h2><label>Responsável</label><input id="famNome"><label>Endereço</label><input id="famEnd"><label>Telefone/WhatsApp</label><input id="famTel" inputmode="tel"><button onclick="previa('familia')">📋 Ver prévia do cadastro</button></div></section>
+<section class="view" id="v-familias"><h2>👨‍👩‍👧 Famílias e pacientes</h2><div class="card"><input id="busca" placeholder="🔎 Buscar família ou paciente" oninput="buscar()"><div id="listaFamilias"></div><p class="small">Cadastro salvo neste celular.</p></div>
+<div class="card"><h2>➕ Cadastrar família</h2><label>Responsável</label><input id="famNome"><label>Endereço</label><input id="famEnd"><label>Telefone/WhatsApp</label><input id="famTel" inputmode="tel"><button onclick="previa('familia')">💾 Salvar família</button></div></section>
 
-<section class="view" id="v-agenda"><h2>📅 Agenda</h2><div class="card"><div id="listaAgenda"></div></div><div class="card"><h2>➕ Novo compromisso</h2><label>Data</label><input type="date" id="agData"><label>Hora</label><input type="time" id="agHora"><label>Compromisso</label><input id="agTxt" placeholder="Ex.: Visita domiciliar"><button onclick="previa('agenda')">📋 Ver prévia</button></div></section>
+<section class="view" id="v-agenda"><h2>📅 Agenda</h2><div class="card"><div id="listaAgenda"></div></div><div class="card"><h2>➕ Novo compromisso</h2><label>Data</label><input type="date" id="agData"><label>Hora</label><input type="time" id="agHora"><label>Compromisso</label><input id="agTxt" placeholder="Ex.: Visita domiciliar"><button onclick="previa('agenda')">💾 Salvar compromisso</button></div></section>
 
 <section class="view" id="v-vacinas"><h2>💉 Vacinas e campanhas</h2><div class="grid">
 <button class="tile" onclick="info('Vacina da gripe','Procure o posto de saúde na campanha e leve o cartão de vacina.')"><span>🤧</span>Gripe</button>
@@ -43,7 +42,7 @@ nav button{background:none;margin:0;border-radius:0;padding:10px 2px 12px;font-s
 <button class="tile" onclick="info('Gestantes','Vacinas em dia protegem a mãe e o bebê. Pergunte no pré-natal.')"><span>🤰</span>Gestantes</button>
 </div><div class="card"><p>📣 Campanhas e datas são anunciadas pelo posto de saúde.</p></div></section>
 
-<section class="view" id="v-cronicos"><h2>🩺 Pressão e diabetes</h2><div class="card"><label>Pressão arterial</label><div class="row"><input id="pa1" inputmode="numeric" placeholder="12"><input id="pa2" inputmode="numeric" placeholder="8"></div><label>Glicemia (mg/dL)</label><input id="gli" inputmode="numeric" placeholder="Ex.: 110"><button onclick="previa('medicao')">📋 Ver prévia da medição</button><p class="small">Acompanhamento não substitui consulta médica. Em emergência, ligue 192.</p></div></section>
+<section class="view" id="v-cronicos"><h2>🩺 Pressão e diabetes</h2><div class="card"><label>Pressão arterial</label><div class="row"><input id="pa1" inputmode="numeric" placeholder="12"><input id="pa2" inputmode="numeric" placeholder="8"></div><label>Glicemia (mg/dL)</label><input id="gli" inputmode="numeric" placeholder="Ex.: 110"><button onclick="previa('medicao')">💾 Salvar medição</button><p class="small">Acompanhamento não substitui consulta médica. Em emergência, ligue 192.</p></div></section>
 
 <section class="view" id="v-orientacoes"><h2>💡 Orientações de saúde</h2><div class="grid">
 <button class="tile" onclick="info('Água parada','Elimine água parada toda semana para evitar a dengue.')"><span>🦟</span>Dengue</button>
@@ -55,7 +54,7 @@ nav button{background:none;margin:0;border-radius:0;padding:10px 2px 12px;font-s
 </div></section>
 
 <section class="view" id="v-admin"><h2>🔐 Administração</h2>
-<div class="card" id="pinBox"><label>PIN da Thaires (amostra: 1234)</label><input id="pin" inputmode="numeric" type="password" placeholder="1234"><button onclick="entrar()">Entrar</button></div>
+<div class="card" id="pinBox"><label>PIN da Thaires (primeiro acesso: 1234, depois troque na Administração)</label><input id="pin" inputmode="numeric" type="password" placeholder="1234"><button onclick="entrar()">Entrar</button></div>
 <div id="adminArea" style="display:none"><div class="tabs">
 <button onclick="adm('resumo')">📊 Resumo</button><button onclick="adm('familias')">👨‍👩‍👧 Famílias</button><button onclick="adm('visitas')">🏠 Visitas</button><button onclick="adm('agenda')">📅 Agenda</button><button onclick="adm('financeiro')">💰 Financeiro</button><button onclick="adm('estoque')">📦 Estoque</button><button onclick="adm('relatorios')">📈 Relatórios</button><button onclick="adm('config')">⚙️ Configurar</button></div>
 <div class="card" id="admConteudo"></div></div></section>
@@ -71,7 +70,7 @@ nav button{background:none;margin:0;border-radius:0;padding:10px 2px 12px;font-s
 <script>
 let deferred=null,whats='';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
-installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else info('Instalar amostra','No Chrome, toque nos três pontinhos ⋮ e escolha “Instalar” ou “Adicionar à tela inicial”.')};
+installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else info('Instalar aplicativo','No Chrome, toque nos três pontinhos ⋮ e escolha “Instalar” ou “Adicionar à tela inicial”.')};
 function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('v-'+id).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 function info(t,x){mTitulo.textContent=t;mTexto.textContent=x;modal.classList.add('on')}function fechar(){modal.classList.remove('on')}
@@ -85,19 +84,55 @@ if(tipo==='visita')t=`🏠 VISITA DOMICILIAR\nFamília/paciente: ${visNome.value
 if(tipo==='familia')t=`👨‍👩‍👧 NOVA FAMÍLIA\nResponsável: ${famNome.value||'-'}\nEndereço: ${famEnd.value||'-'}\nWhatsApp: ${famTel.value||'-'}`;
 if(tipo==='agenda')t=`📅 COMPROMISSO\nData: ${agData.value||'-'} às ${agHora.value||'-'}\n${agTxt.value||'-'}`;
 if(tipo==='medicao')t=`🩺 MEDIÇÃO\nPressão: ${pa1.value||'-'}x${pa2.value||'-'}\nGlicemia: ${gli.value||'-'} mg/dL`;
-info('Prévia — amostra',t+'\n\nNa amostra nada é salvo nem enviado. Na versão completa, salva e organiza tudo.')}
-function contato(){if(!whats)return info('WhatsApp não configurado','A Thaires configura o número dela em Administração → Configurar. Nenhum número foi inventado nesta amostra.');open('https://wa.me/55'+whats.replace(/\D/g,''),'_blank')}
-function entrar(){if(pin.value!=='1234')return info('PIN incorreto','Na amostra o PIN é 1234.');pinBox.style.display='none';adminArea.style.display='block';adm('resumo')}
+info('Registro',t+'\n\nSalvo neste celular.')}
+function contato(){if(!whats)return info('WhatsApp não configurado','A Thaires configura o número dela em Administração → Configurar.');open('https://wa.me/55'+whats.replace(/\D/g,''),'_blank')}
+function entrar(){if(pin.value!=='1234')return info('PIN incorreto','Primeiro acesso: 1234.');pinBox.style.display='none';adminArea.style.display='block';adm('resumo')}
 function adm(s){const c={
 resumo:'<h2>📊 Resumo</h2><p>👨‍👩‍👧 Famílias acompanhadas: <b>demo</b></p><p>🏠 Visitas da semana: <b>demo</b></p><p>💉 Campanhas ativas: <b>demo</b></p>',
-familias:'<h2>👨‍👩‍👧 Famílias</h2><p>Cadastro completo de famílias e pacientes na versão completa.</p>',
-visitas:'<h2>🏠 Visitas</h2><p>Histórico de visitas domiciliares na versão completa.</p>',
-agenda:'<h2>📅 Agenda</h2><p>Compromissos e lembretes na versão completa.</p>',
-financeiro:'<h2>💰 Financeiro</h2><p>Controle financeiro pessoal na versão completa.</p>',
-estoque:'<h2>📦 Estoque</h2><p>Materiais, fichas e insumos na versão completa.</p>',
-relatorios:'<h2>📈 Relatórios</h2><p>Relatórios de visitas e acompanhamento na versão completa.</p>',
-config:`<h2>⚙️ Configurar</h2><label>Nome do posto de saúde</label><input id="cfgPosto" placeholder="Preencher na versão completa"><label>Endereço do posto</label><input id="cfgEnd" placeholder="Preencher na versão completa"><label>Horário</label><input id="cfgHora" placeholder="Ex.: seg a sex, 7h às 17h"><label>WhatsApp da Thaires</label><input id="cfgWhats" inputmode="tel" placeholder="(14) 9...." value="${whats}"><button onclick="salvarCfg()">Salvar nesta sessão</button><p class="small">Na amostra, não persiste ao fechar.</p>`};
+familias:'<h2>👨‍👩‍👧 Famílias</h2><p>Cadastro completo de famílias e pacientes .</p>',
+visitas:'<h2>🏠 Visitas</h2><p>Histórico de visitas domiciliares .</p>',
+agenda:'<h2>📅 Agenda</h2><p>Compromissos e lembretes .</p>',
+financeiro:'<h2>💰 Financeiro</h2><p>Controle financeiro pessoal .</p>',
+estoque:'<h2>📦 Estoque</h2><p>Materiais, fichas e insumos .</p>',
+relatorios:'<h2>📈 Relatórios</h2><p>Relatórios de visitas e acompanhamento .</p>',
+config:`<h2>⚙️ Configurar</h2><label>Nome do posto de saúde</label><input id="cfgPosto" placeholder="Preencher"><label>Endereço do posto</label><input id="cfgEnd" placeholder="Preencher"><label>Horário</label><input id="cfgHora" placeholder="Ex.: seg a sex, 7h às 17h"><label>WhatsApp da Thaires</label><input id="cfgWhats" inputmode="tel" placeholder="(14) 9...." value="${whats}"><button onclick="salvarCfg()">Salvar</button><p class="small">Fica salvo neste celular.</p>`};
 admConteudo.innerHTML=c[s]}
-function salvarCfg(){whats=cfgWhats.value;info('Configurado','WhatsApp configurado nesta sessão da amostra.')}
+function salvarCfg(){whats=cfgWhats.value;info('Configurado','WhatsApp configurado e salvo.')}
+
+// ===== VERSÃO VENDIDA / DESTRAVADA — dados persistem =====
+let DB=JSON.parse(localStorage.getItem('thairesDB')||'null')||{familias:[],visitas:[],agenda:[],medicoes:[],financeiro:[],estoque:[],config:{posto:'',endereco:'',horario:'',whats:''},pin:'1234',foto:''};
+function salvarDB(){localStorage.setItem('thairesDB',JSON.stringify(DB))}
+if(DB.foto)avatarImg.src=DB.foto;
+function trocarFoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(800,img.width);c.width=s;c.height=Math.round(img.height*s/img.width);c.getContext('2d').drawImage(img,0,0,c.width,c.height);DB.foto=c.toDataURL('image/jpeg',.85);salvarDB();avatarImg.src=DB.foto;info('Foto trocada','Sua foto nova ficou salva neste celular.')};img.src=r.result};r.readAsDataURL(f)}
+function renderFamilias(f=''){const list=DB.familias.filter(x=>(x.nome+' '+x.end).toLowerCase().includes(f.toLowerCase()));listaFamilias.innerHTML=list.map((x,i)=>`<div class="card"><b>${x.nome}</b><br><span class="small">${x.end} ${x.tel?'• '+x.tel:''}</span><button class="alt" onclick="apagar('familias',${DB.familias.indexOf(x)})">🗑️ Apagar</button></div>`).join('')||'<p>Nenhuma família cadastrada ainda. Cadastre abaixo.</p>'}
+function renderAgenda(){listaAgenda.innerHTML=DB.agenda.map((x,i)=>`<p>📅 <b>${x.data} ${x.hora}</b> — ${x.txt} <button class="alt" style="width:auto;padding:6px 10px" onclick="apagar('agenda',${i})">🗑️</button></p>`).join('')||'<p>Nenhum compromisso ainda.</p>'}
+function apagar(k,i){DB[k].splice(i,1);salvarDB();renderFamilias();renderAgenda();if(adminArea.style.display==='block')adm('resumo')}
+function previa(tipo){
+ if(tipo==='visita'){if(!visNome.value)return info('Falta o nome','Preencha a família/paciente.');DB.visitas.unshift({nome:visNome.value,end:visEnd.value,motivo:visMotivo.value,obs:visObs.value,quando:new Date().toLocaleString('pt-BR')});visNome.value=visEnd.value=visObs.value='';info('Visita salva','Visita registrada e salva neste celular.')}
+ if(tipo==='familia'){if(!famNome.value)return info('Falta o nome','Preencha o responsável.');DB.familias.unshift({nome:famNome.value,end:famEnd.value,tel:famTel.value});famNome.value=famEnd.value=famTel.value='';renderFamilias();info('Família salva','Cadastro salvo neste celular.')}
+ if(tipo==='agenda'){if(!agTxt.value)return info('Falta o compromisso','Escreva o compromisso.');DB.agenda.unshift({data:agData.value,hora:agHora.value,txt:agTxt.value});agTxt.value='';renderAgenda();info('Compromisso salvo','Agenda atualizada e salva.')}
+ if(tipo==='medicao'){DB.medicoes.unshift({pa:pa1.value+'x'+pa2.value,gli:gli.value,quando:new Date().toLocaleString('pt-BR')});info('Medição salva',`Pressão ${pa1.value}x${pa2.value} • Glicemia ${gli.value} mg/dL\nSalvo neste celular.`)}
+ salvarDB()}
+function contato(){const w=(DB.config.whats||'').replace(/\D/g,'');if(!w)return info('WhatsApp não configurado','Configure o número em Administração → Configurar.');open('https://wa.me/55'+w,'_blank')}
+function entrar(){if(pin.value!==DB.pin)return info('PIN incorreto','Confira o PIN. Primeiro acesso: 1234.');pinBox.style.display='none';adminArea.style.display='block';adm('resumo')}
+function adm(s){const lista=(arr,f)=>arr.map(f).join('')||'<p>Nada registrado ainda.</p>';
+const c={
+resumo:`<h2>📊 Resumo</h2><p>👨‍👩‍👧 Famílias: <b>${DB.familias.length}</b></p><p>🏠 Visitas: <b>${DB.visitas.length}</b></p><p>📅 Compromissos: <b>${DB.agenda.length}</b></p><p>🩺 Medições: <b>${DB.medicoes.length}</b></p>`,
+familias:'<h2>👨‍👩‍👧 Famílias</h2>'+lista(DB.familias,x=>`<p><b>${x.nome}</b> — ${x.end} ${x.tel}</p>`),
+visitas:'<h2>🏠 Visitas</h2>'+lista(DB.visitas,x=>`<p><b>${x.nome}</b> — ${x.motivo}<br><span class="small">${x.quando} • ${x.end} ${x.obs}</span></p>`),
+agenda:'<h2>📅 Agenda</h2>'+lista(DB.agenda,x=>`<p><b>${x.data} ${x.hora}</b> — ${x.txt}</p>`),
+financeiro:`<h2>💰 Financeiro</h2>${lista(DB.financeiro,x=>`<p>${x.tipo==='entrada'?'🟢':'🔴'} ${x.desc} — R$ ${x.valor}</p>`)}<label>Descrição</label><input id="finDesc"><label>Valor</label><input id="finValor" inputmode="decimal"><label>Tipo</label><select id="finTipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select><button onclick="addFin()">💾 Salvar</button>`,
+estoque:`<h2>📦 Estoque</h2>${lista(DB.estoque,x=>`<p>📦 ${x.item} — ${x.qtd}</p>`)}<label>Item/material</label><input id="estItem"><label>Quantidade</label><input id="estQtd" inputmode="numeric"><button onclick="addEst()">💾 Salvar</button>`,
+relatorios:`<h2>📈 Relatórios</h2><p>Famílias ${DB.familias.length} • Visitas ${DB.visitas.length} • Medições ${DB.medicoes.length}</p><button onclick="relatorio()">📋 Gerar relatório para copiar</button>`,
+config:`<h2>⚙️ Configurar</h2><label>Nome do posto de saúde</label><input id="cfgPosto" value="${DB.config.posto||''}"><label>Endereço do posto</label><input id="cfgEnd" value="${DB.config.endereco||''}"><label>Horário</label><input id="cfgHora" value="${DB.config.horario||''}" placeholder="Ex.: seg a sex, 7h às 17h"><label>WhatsApp da Thaires</label><input id="cfgWhats" inputmode="tel" value="${DB.config.whats||''}" placeholder="(14) 9...."><button onclick="salvarCfg()">💾 Salvar configuração</button><hr><label>🔐 Novo PIN</label><input id="novoPin" inputmode="numeric" type="password" placeholder="Novo PIN"><button onclick="trocarPin()">🔐 Trocar PIN</button><button class="alt" onclick="restaurarFoto()">📷 Restaurar foto original</button>`};
+admConteudo.innerHTML=c[s]}
+function addFin(){DB.financeiro.unshift({desc:finDesc.value,valor:finValor.value,tipo:finTipo.value});salvarDB();adm('financeiro')}
+function addEst(){DB.estoque.unshift({item:estItem.value,qtd:estQtd.value});salvarDB();adm('estoque')}
+function relatorio(){info('Relatório',`Thaires Lucas — Agente de Saúde\nFamílias: ${DB.familias.length}\nVisitas: ${DB.visitas.length}\nCompromissos: ${DB.agenda.length}\nMedições: ${DB.medicoes.length}`)}
+function salvarCfg(){DB.config={posto:cfgPosto.value,endereco:cfgEnd.value,horario:cfgHora.value,whats:cfgWhats.value};salvarDB();info('Configuração salva','Ficou salvo neste celular.')}
+function trocarPin(){if(!novoPin.value||novoPin.value.length<4)return info('PIN curto','Use pelo menos 4 números.');DB.pin=novoPin.value;salvarDB();info('PIN trocado','Seu PIN novo já está valendo. Guarde ele.')}
+function restaurarFoto(){DB.foto='';salvarDB();avatarImg.src='assets/avatar-thaires.jpg';info('Foto restaurada','Voltou o avatar original.')}
+renderFamilias();renderAgenda();
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
