@@ -17,7 +17,7 @@ nav button{background:none;margin:0;border-radius:0;padding:10px 2px 12px;font-s
 .small{color:#8a4a52;font-size:14px}.row{display:flex;gap:8px}.row>*{flex:1}.tabs{display:flex;gap:6px;overflow:auto}.tabs button{white-space:nowrap;width:auto;padding:10px 12px;font-size:14px}
 .modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;padding:20px}.modal.on{display:flex;align-items:center}.modal .card{max-width:560px;margin:auto;width:100%}
 </style></head><body>
-<header><div class="capaWrap" onclick="document.getElementById('capaInput').click()" title="Toque para trocar a capa"><img class="capa" id="capaImg" src="assets/capa-saude-v5.jpg" alt="Capa do app"><span class="capaBadge">🖼️ Trocar capa</span></div><input type="file" id="capaInput" accept="image/*" style="display:none" onchange="trocarCapa(event)"><img class="avatar" id="avatarImg" src="assets/avatar-thaires-v5.jpg" alt="Foto de perfil da Thaires" onclick="document.getElementById('fotoInput').click()" title="Toque para trocar a foto de perfil"><input type="file" id="fotoInput" accept="image/*" style="display:none" onchange="trocarFoto(event)"><p class="small">📷 Toque na foto de perfil ou na capa para trocar pela galeria</p><h1>Thaires</h1><p class="sub">❤️ Agente de Saúde • Posto de Saúde<br>Cuidando da comunidade com carinho</p>
+<header><div class="capaWrap" onclick="document.getElementById('capaInput').click()" title="Toque para trocar a capa"><img class="capa" id="capaImg" src="assets/capa-saude-v6.jpg" alt="Capa do app"><span class="capaBadge">🖼️ Trocar capa</span></div><input type="file" id="capaInput" accept="image/*" style="display:none" onchange="trocarCapa(event)"><img class="avatar" id="avatarImg" src="assets/avatar-thaires-v6.jpg" alt="Foto de perfil da Thaires" onclick="document.getElementById('fotoInput').click()" title="Toque para trocar a foto de perfil"><input type="file" id="fotoInput" accept="image/*" style="display:none" onchange="trocarFoto(event)"><p class="small">📷 Toque na foto de perfil ou na capa para trocar pela galeria</p><h1>Thaires</h1><p class="sub">❤️ Agente de Saúde • Posto de Saúde<br>Cuidando da comunidade com carinho</p>
 <button id="installBtn">⬇️ Instalar aplicativo</button><p class="small" id="installHint">Se abrir dentro do WhatsApp, abra o link no Chrome para instalar.</p></header>
 <main>
 <section class="view on" id="v-inicio"><div class="grid">
@@ -55,7 +55,7 @@ nav button{background:none;margin:0;border-radius:0;padding:10px 2px 12px;font-s
 </div></section>
 
 <section class="view" id="v-admin"><h2>🔐 Administração</h2>
-<div class="card" id="pinBox"><label>PIN da Thaires (primeiro acesso: 1234, depois troque na Administração)</label><input id="pin" inputmode="numeric" type="password" placeholder="1234"><button onclick="entrar()">Entrar</button></div>
+<div class="card" id="pinBox"><h2>🔐 Entrar na Administração</h2><p style="font-size:19px"><b>Primeiro acesso: digite 1234</b></p><label for="pinInput">PIN da Thaires</label><input id="pinInput" name="pinInput" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="12" placeholder="1234" style="font-size:30px;text-align:center;letter-spacing:8px;padding:18px"><button type="button" id="entrarBtn" onclick="entrar()" style="font-size:22px;padding:20px">🔓 ENTRAR</button><p class="small">Depois de entrar, troque o PIN em Configurar.</p></div>
 <div id="adminArea" style="display:none"><div class="tabs">
 <button onclick="adm('resumo')">📊 Resumo</button><button onclick="adm('familias')">👨‍👩‍👧 Famílias</button><button onclick="adm('visitas')">🏠 Visitas</button><button onclick="adm('agenda')">📅 Agenda</button><button onclick="adm('financeiro')">💰 Financeiro</button><button onclick="adm('estoque')">📦 Estoque</button><button onclick="adm('relatorios')">📈 Relatórios</button><button onclick="adm('config')">⚙️ Configurar</button></div>
 <div class="card" id="admConteudo"></div></div></section>
@@ -78,8 +78,7 @@ function info(t,x){mTitulo.textContent=t;mTexto.textContent=x;modal.classList.ad
 modal.onclick=e=>{if(e.target===modal)fechar()};
 const familias=[['Família Silva','Rua das Flores, 123','Pressão alta'],['Família Santos','Rua Central, 45','Gestante'],['Família Oliveira','Av. Principal, 900','Diabetes']];
 function renderFamilias(f=''){listaFamilias.innerHTML=familias.filter(x=>x.join(' ').toLowerCase().includes(f.toLowerCase())).map(x=>`<div class="card"><b>${x[0]}</b><br><span class="small">${x[1]}</span><br><span class="chip">${x[2]}</span></div>`).join('')||'<p>Nenhuma família encontrada.</p>'}
-function buscar(){renderFamilias(busca.value)}renderFamilias();
-listaAgenda.innerHTML=[['Hoje','Visitas domiciliares'],['Amanhã','Acompanhamento pressão e diabetes'],['Semana','Campanha de vacinação no posto']].map(x=>`<p>📅 <b>${x[0]}</b> — ${x[1]}</p>`).join('');
+function buscar(){renderFamilias(busca.value)}
 function previa(tipo){let t='';
 if(tipo==='visita')t=`🏠 VISITA DOMICILIAR\nFamília/paciente: ${visNome.value||'-'}\nEndereço: ${visEnd.value||'-'}\nMotivo: ${visMotivo.value}\nObs.: ${visObs.value||'-'}`;
 if(tipo==='familia')t=`👨‍👩‍👧 NOVA FAMÍLIA\nResponsável: ${famNome.value||'-'}\nEndereço: ${famEnd.value||'-'}\nWhatsApp: ${famTel.value||'-'}`;
@@ -87,7 +86,7 @@ if(tipo==='agenda')t=`📅 COMPROMISSO\nData: ${agData.value||'-'} às ${agHora.
 if(tipo==='medicao')t=`🩺 MEDIÇÃO\nPressão: ${pa1.value||'-'}x${pa2.value||'-'}\nGlicemia: ${gli.value||'-'} mg/dL`;
 info('Registro',t+'\n\nSalvo neste celular.')}
 function contato(){if(!whats)return info('WhatsApp não configurado','A Thaires configura o número dela em Administração → Configurar.');open('https://wa.me/55'+whats.replace(/\D/g,''),'_blank')}
-function entrar(){if(pin.value!=='1234')return info('PIN incorreto','Primeiro acesso: 1234.');pinBox.style.display='none';adminArea.style.display='block';adm('resumo')}
+function entrar(){const v=document.getElementById('pinInput').value.replace(/\D/g,'');if(v!=='1234')return info('PIN incorreto','Primeiro acesso: 1234.');pinBox.style.display='none';adminArea.style.display='block';adm('resumo')}
 function adm(s){const c={
 resumo:'<h2>📊 Resumo</h2><p>👨‍👩‍👧 Famílias acompanhadas: <b>demo</b></p><p>🏠 Visitas da semana: <b>demo</b></p><p>💉 Campanhas ativas: <b>demo</b></p>',
 familias:'<h2>👨‍👩‍👧 Famílias</h2><p>Cadastro completo de famílias e pacientes .</p>',
@@ -101,7 +100,11 @@ admConteudo.innerHTML=c[s]}
 function salvarCfg(){whats=cfgWhats.value;info('Configurado','WhatsApp configurado e salvo.')}
 
 // ===== VERSÃO VENDIDA / DESTRAVADA — dados persistem =====
-let DB=JSON.parse(localStorage.getItem('thairesDB')||'null')||{familias:[],visitas:[],agenda:[],medicoes:[],financeiro:[],estoque:[],config:{posto:'',endereco:'',horario:'',whats:''},pin:'1234',foto:'',capa:''};
+let DB;try{DB=JSON.parse(localStorage.getItem('thairesDB')||'null')}catch(e){DB=null}
+DB=Object.assign({familias:[],visitas:[],agenda:[],medicoes:[],financeiro:[],estoque:[],config:{posto:'',endereco:'',horario:'',whats:''},pin:'1234',foto:'',capa:''},DB||{});
+DB.config=Object.assign({posto:'',endereco:'',horario:'',whats:''},DB.config||{});
+['familias','visitas','agenda','medicoes','financeiro','estoque'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[]});
+if(!DB.pin||String(DB.pin).replace(/\D/g,'').length<4)DB.pin='1234'; else DB.pin=String(DB.pin).replace(/\D/g,'');
 function salvarDB(){localStorage.setItem('thairesDB',JSON.stringify(DB))}
 if(DB.foto)avatarImg.src=DB.foto; if(DB.capa)capaImg.src=DB.capa;
 function trocarCapa(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1400,img.width);c.width=s;c.height=Math.round(img.height*s/img.width);c.getContext('2d').drawImage(img,0,0,c.width,c.height);DB.capa=c.toDataURL('image/jpeg',.85);salvarDB();capaImg.src=DB.capa;info('Capa trocada','Sua capa nova ficou salva neste celular.')};img.src=r.result};r.readAsDataURL(f)}
@@ -116,7 +119,8 @@ function previa(tipo){
  if(tipo==='medicao'){DB.medicoes.unshift({pa:pa1.value+'x'+pa2.value,gli:gli.value,quando:new Date().toLocaleString('pt-BR')});info('Medição salva',`Pressão ${pa1.value}x${pa2.value} • Glicemia ${gli.value} mg/dL\nSalvo neste celular.`)}
  salvarDB()}
 function contato(){const w=(DB.config.whats||'').replace(/\D/g,'');if(!w)return info('WhatsApp não configurado','Configure o número em Administração → Configurar.');open('https://wa.me/55'+w,'_blank')}
-function entrar(){if(pin.value!==DB.pin)return info('PIN incorreto','Confira o PIN. Primeiro acesso: 1234.');pinBox.style.display='none';adminArea.style.display='block';adm('resumo')}
+function entrar(){const el=document.getElementById('pinInput');const v=(el.value||'').replace(/\D/g,'');const esperado=String(DB.pin||'1234').replace(/\D/g,'')||'1234';if(v!==esperado){info('PIN incorreto','Confira o PIN. Primeiro acesso: 1234.');el.focus();el.select();return}document.getElementById('pinBox').style.display='none';document.getElementById('adminArea').style.display='block';adm('resumo');document.getElementById('v-admin').scrollIntoView({behavior:'smooth'})}
+document.getElementById('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();entrar()}});
 function adm(s){const lista=(arr,f)=>arr.map(f).join('')||'<p>Nada registrado ainda.</p>';
 const c={
 resumo:`<h2>📊 Resumo</h2><p>👨‍👩‍👧 Famílias: <b>${DB.familias.length}</b></p><p>🏠 Visitas: <b>${DB.visitas.length}</b></p><p>📅 Compromissos: <b>${DB.agenda.length}</b></p><p>🩺 Medições: <b>${DB.medicoes.length}</b></p>`,
@@ -132,9 +136,9 @@ function addFin(){DB.financeiro.unshift({desc:finDesc.value,valor:finValor.value
 function addEst(){DB.estoque.unshift({item:estItem.value,qtd:estQtd.value});salvarDB();adm('estoque')}
 function relatorio(){info('Relatório',`Thaires — Agente de Saúde\nFamílias: ${DB.familias.length}\nVisitas: ${DB.visitas.length}\nCompromissos: ${DB.agenda.length}\nMedições: ${DB.medicoes.length}`)}
 function salvarCfg(){DB.config={posto:cfgPosto.value,endereco:cfgEnd.value,horario:cfgHora.value,whats:cfgWhats.value};salvarDB();info('Configuração salva','Ficou salvo neste celular.')}
-function trocarPin(){if(!novoPin.value||novoPin.value.length<4)return info('PIN curto','Use pelo menos 4 números.');DB.pin=novoPin.value;salvarDB();info('PIN trocado','Seu PIN novo já está valendo. Guarde ele.')}
-function restaurarFoto(){DB.foto='';salvarDB();avatarImg.src='assets/avatar-thaires-v5.jpg';info('Foto restaurada','Voltou a foto de perfil original.')}
-function restaurarCapa(){DB.capa='';salvarDB();capaImg.src='assets/capa-saude-v5.jpg';info('Capa restaurada','Voltou a capa original.')}
+function trocarPin(){novoPin.value=novoPin.value.replace(/\D/g,'');if(!novoPin.value||novoPin.value.length<4)return info('PIN curto','Use pelo menos 4 números.');DB.pin=novoPin.value;salvarDB();info('PIN trocado','Seu PIN novo já está valendo. Guarde ele.')}
+function restaurarFoto(){DB.foto='';salvarDB();avatarImg.src='assets/avatar-thaires-v6.jpg';info('Foto restaurada','Voltou a foto de perfil original.')}
+function restaurarCapa(){DB.capa='';salvarDB();capaImg.src='assets/capa-saude-v6.jpg';info('Capa restaurada','Voltou a capa original.')}
 renderFamilias();renderAgenda();
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
